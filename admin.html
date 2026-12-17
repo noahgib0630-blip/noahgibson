@@ -38,6 +38,7 @@
     <div class="tabs" aria-label="Dashboard sections">
       <button id="tab-videos" class="tab active" aria-pressed="true">Sermons</button>
       <button id="tab-blog" class="tab" aria-pressed="false">Blog posts</button>
+      <button id="tab-strengths" class="tab" aria-pressed="false">Assessments</button>
     </div>
     <section id="videos-panel">
       <div class="section-heading"><div><h2>Latest sermons</h2><p>Update any of the three videos shown on your homepage.</p></div></div>
@@ -73,6 +74,47 @@
           <div class="helper" id="preview-date"></div>
           <p id="preview-body"></p>
         </section>
+      </div>
+    </section>
+    <section id="strengths-panel" hidden>
+      <div id="strengths-list-view">
+        <div class="section-heading"><div><h2>Personality &amp; Strengths</h2><p>Manage your assessment cards and their PDF reports.</p></div><button type="button" class="primary" id="new-strength">+ Add assessment</button></div>
+        <div id="strength-list" class="post-list"></div>
+        <a class="secondary" href="index.html#strengths" target="_blank" rel="noopener">View assessments ↗</a>
+      </div>
+      <div id="strength-editor-view" hidden>
+        <div class="section-heading"><h2 id="strength-editor-title">New assessment</h2><button class="secondary" id="cancel-strength" type="button">Cancel</button></div>
+        <form id="strength-form" class="panel">
+          <div class="two-col">
+            <div><label for="strength-title">Assessment name</label><input id="strength-title" maxlength="150" placeholder="e.g. Myers-Briggs" required></div>
+            <div><label for="strength-type">Assessment type</label><input id="strength-type" maxlength="150" placeholder="e.g. Personality Type" required></div>
+          </div>
+          <label for="strength-icon">Icon (emoji)</label><input id="strength-icon" maxlength="24" placeholder="📄" value="📄">
+          <label for="strength-description">Description or results</label><textarea required id="strength-description" maxlength="1500" rows="4" placeholder="Describe your results and what they mean..."></textarea>
+          <label for="strength-emphasis">Bold phrase (optional)</label><input id="strength-emphasis" maxlength="300" placeholder="A phrase that appears in your description">
+          <p class="helper">The exact phrase you enter will be bold on your public card.</p>
+          <div class="upload-panel">
+            <label for="strength-pdf">PDF report</label>
+            <p id="current-pdf" class="helper"></p>
+            <input type="file" id="strength-pdf" accept="application/pdf,.pdf">
+            <p class="helper">Choose a PDF up to 10 MB. For an existing assessment, leave blank to keep the current report. Reports are publicly accessible once saved.</p>
+            <div id="file-info" class="helper" aria-live="polite"></div>
+          </div>
+          <div class="actions">
+            <button class="secondary" type="button" id="preview-strength">Preview card</button>
+            <button class="primary" type="submit" id="save-strength">Save assessment</button>
+          </div>
+        </form>
+        <div id="strength-preview" class="panel strength-preview-panel" hidden>
+          <div class="eyebrow">Public card preview</div>
+          <div class="strength-preview-card">
+            <div class="preview-icon" id="strength-preview-icon"></div>
+            <h3 id="strength-preview-title"></h3>
+            <div class="preview-type" id="strength-preview-type"></div>
+            <p id="strength-preview-description"></p>
+            <span class="pdf-chip">📄 View Full Report</span>
+          </div>
+        </div>
       </div>
     </section>
   </section>

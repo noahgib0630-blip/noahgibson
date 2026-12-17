@@ -65,6 +65,28 @@
         card.querySelector('.sermon-title').textContent = video.title;
       });
     }
+    const strengths=document.querySelector('.strengths-grid');
+    if(strengths && Array.isArray(data.strengths)){
+      const fragment=document.createDocumentFragment();
+      const legacy=new Set(['livstyle.pdf','working_genius.pdf','clifton_strengths.pdf','mbti.pdf','Enneagram.pdf','DISC.pdf']);
+      const make=(className,value,element='div')=>{const node=document.createElement(element);node.className=className;node.textContent=value||'';return node;};
+      data.strengths.forEach(item=>{
+        // Only original static files or our published R2 delivery endpoint may be linked.
+        if(!legacy.has(item.pdf)&&!/^\/api\/portfolio\?pdf=[a-f0-9-]{36}\.pdf$/.test(item.pdf))return;
+        const card=document.createElement('a');card.className='strength-card';card.href=item.pdf;card.target='_blank';card.rel='noopener';
+        const description=make('strength-detail','','p');
+        const text=String(item.description||''),emphasis=String(item.emphasis||'');
+        const i=emphasis?text.indexOf(emphasis):-1;
+        if(i>=0){
+          const strong=document.createElement('strong');strong.textContent=emphasis;
+          description.append(document.createTextNode(text.slice(0,i)),strong,document.createTextNode(text.slice(i+emphasis.length)));
+        }else description.textContent=text;
+        card.append(make('strength-icon',item.icon),make('strength-name',item.title),make('strength-type',item.type),description,make('pdf-badge','📄 View Full Report','span'));
+        fragment.append(card);
+      });
+      if(!fragment.childNodes.length){const empty=document.createElement('p');empty.textContent='No assessments are currently published.';fragment.append(empty);}
+      strengths.replaceChildren(fragment);
+    }
     if (blog && Array.isArray(data.posts)) {
       const fragment = document.createDocumentFragment();
       [...data.posts].sort((a,b) => b.date.localeCompare(a.date)).forEach(post => {

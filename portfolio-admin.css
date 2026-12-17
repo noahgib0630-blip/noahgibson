@@ -31,3 +31,24 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .article-preview h2{margin:.6rem 0}.article-preview p{white-space:pre-wrap;overflow-wrap:anywhere;color:#c2ccdc;line-height:1.8}
 footer{text-align:center;border-top:1px solid var(--border);padding:1.25rem;color:var(--muted);font-size:.8rem}
 @media(max-width:640px){.wrap{padding-top:1.8rem}.top{padding:1rem}.video-row,.two-col{grid-template-columns:1fr}.video-thumb{max-width:210px}.login{margin-top:1rem;padding:1.4rem}.post-row{gap:.5rem}.header-actions{gap:.5rem}.primary,.secondary,.danger{padding:.65rem .8rem}.top .quiet{font-size:.7rem}}
+
+/* Assessment manager */
+.tabs{flex-wrap:wrap;gap:.4rem}
+.strength-row-info{display:flex;gap:.85rem;align-items:center;min-width:0;flex:1}
+.strength-row-icon{display:grid;place-items:center;width:43px;height:43px;background:#1b2d48;border:1px solid #304669;border-radius:10px;font-size:1.4rem;flex:none}
+.strength-row-copy{min-width:0;overflow-wrap:anywhere}
+.strength-row-copy .helper{margin-top:.2rem}
+.strength-order{display:flex;gap:.3rem}
+.strength-order button{padding:.45rem .6rem}
+.strength-order button:disabled{opacity:.25;cursor:not-allowed}
+.upload-panel{border:1px dashed #3a5276;background:#0b1322;border-radius:9px;padding:1rem;margin-top:1.2rem}
+.upload-panel label{margin-top:0}.upload-panel input{margin-top:.65rem}
+.upload-panel input::file-selector-button{background:#2d6cdf;border:0;color:#fff;padding:.5rem .75rem;border-radius:5px;margin-right:.8rem;cursor:pointer}
+.strength-preview-card{margin:1rem auto;max-width:330px;text-align:center;padding:2rem;background:#ffffff05;border:1px solid #34527a;border-radius:16px}
+.preview-icon{font-size:2rem;margin-bottom:.7rem}
+.strength-preview-card h3{margin:.3rem 0;font-size:1.05rem}
+.preview-type{font-size:.75rem;font-weight:650;color:var(--bright);letter-spacing:.07em;text-transform:uppercase}
+.strength-preview-card p{text-align:left;font-size:.86rem;line-height:1.65;margin-top:.8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.strength-preview-card strong{color:var(--text)}
+.pdf-chip{display:inline-flex;background:#4f8ef71f;color:var(--bright);border:1px solid #4f8ef742;border-radius:50px;font-size:.75rem;padding:.35rem .7rem;margin-top:.7rem}
+@media(max-width:640px){.strength-row-info{width:100%}.strength-order button{padding:.45rem .6rem}}
