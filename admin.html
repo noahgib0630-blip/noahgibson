@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Admin | Noah Gibson</title>
+  <link rel="stylesheet" href="portfolio-admin.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Noah <span>Gibson</span></a>
+  <div class="header-actions">
+    <a href="index.html" class="quiet">View website ↗</a>
+    <button id="logout" class="secondary" hidden>Sign out</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="login-panel" class="login" hidden>
+    <div class="lock" aria-hidden="true">🔒</div>
+    <h1>Admin access</h1>
+    <p>Enter your 4-digit PIN to manage your website.</p>
+    <form id="login-form">
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4}" maxlength="4" required placeholder="••••">
+      <button class="primary full" type="submit">Sign in</button>
+    </form>
+    <a href="index.html" class="back">Return to website</a>
+  </section>
+  <div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+  <section id="dashboard" hidden>
+    <div class="intro">
+      <div class="eyebrow">Website management</div>
+      <h1>Admin dashboard</h1>
+      <p>Welcome back, Noah.</p>
+    </div>
+    <div class="tabs" aria-label="Dashboard sections">
+      <button id="tab-videos" class="tab active" aria-pressed="true">Sermons</button>
+      <button id="tab-blog" class="tab" aria-pressed="false">Blog posts</button>
+    </div>
+    <section id="videos-panel">
+      <div class="section-heading"><div><h2>Latest sermons</h2><p>Update any of the three videos shown on your homepage.</p></div></div>
+      <form id="videos-form">
+        <div id="video-fields"></div>
+        <div class="actions"><button type="submit" class="primary">Save sermons</button><a class="secondary" href="index.html#sermons" target="_blank" rel="noopener">View sermons ↗</a></div>
+      </form>
+    </section>
+    <section id="blog-panel" hidden>
+      <div id="posts-list-view">
+        <div class="section-heading"><div><h2>Blog posts</h2><p>Published articles appear newest-first on your blog.</p></div><button class="primary" id="new-post">+ New post</button></div>
+        <div id="post-list" class="post-list"></div>
+        <a href="blog.html" target="_blank" rel="noopener" class="secondary">View blog ↗</a>
+      </div>
+      <div id="editor-view" hidden>
+        <div class="section-heading"><h2 id="editor-title">New post</h2><button class="secondary" id="cancel-post">Cancel</button></div>
+        <form id="post-form" class="panel">
+          <label for="post-title">Post title</label>
+          <input id="post-title" maxlength="200" required placeholder="Give your article a title">
+          <label for="post-date">Publication date</label>
+          <input id="post-date" type="date" required>
+          <label for="post-body">Article</label>
+          <textarea id="post-body" maxlength="100000" rows="12" required placeholder="Write your article here. Blank lines create paragraphs."></textarea>
+          <p class="helper">Plain text with paragraph breaks. The first 50 words are shown on the public blog, with a Read More button.</p>
+          <div class="actions">
+            <button id="preview-post" type="button" class="secondary">Preview article</button>
+            <button id="publish-post" type="submit" class="primary">Publish article</button>
+          </div>
+        </form>
+        <section id="article-preview" class="panel article-preview" hidden>
+          <div class="eyebrow">Reader preview</div>
+          <h2 id="preview-title"></h2>
+          <div class="helper" id="preview-date"></div>
+          <p id="preview-body"></p>
+        </section>
+      </div>
+    </section>
+  </section>
+  <noscript>JavaScript is required to use the admin dashboard.</noscript>
+</main>
+<footer>© 2026 Noah Gibson · Admin</footer>
+<script defer src="portfolio-admin.js"></script>
+</body>
+</html>
